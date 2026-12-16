@@ -1,12 +1,11 @@
-# Vector-field usability review
+# Validation of velocity estimates and trajectory predictions
 
-Baseline: `b5641d2`. No files under `src/coati/_core/` changed. Original TraInf repositories were not edited.
+The comparison uses commit `b5641d2` as the baseline.
 
-- Added explicit train_vector_field and modality/mass-conservation controls; old fit calls retain their behavior.
-- Added readable parameter aliases and copied-config overrides. Explicit mode selection uses documented example presets; the selected config is saved with the original engine keys.
-- Added velocity evaluation without integration, with normalization-scale reversal and per-cell numeric times.
-- Added read-only AnnData visualization, explicit write_velocity storage, and array inputs. Neighbor-based local linear projection connects model coordinates to existing 2D embeddings. Masked grid smoothing supports arrows, grid and stream plots.
-- Added CLI commands, a runnable toy script, an executed cell-by-cell notebook, and documentation.
+`compute_velocity` evaluates the learned field at each cell's observation time
+without integrating a trajectory. A local linear projection maps the velocities
+to an existing two-dimensional embedding. Plotting leaves the input AnnData
+unchanged; use `write_velocity` to store the vectors.
 
 38 tests passed, including exact parameter/trajectory equality for all four mode combinations. Analytic field and affine projection tests check units and direction. CLI train/plot and notebook execution passed. Two 100-iteration toy demos generated AnnData and figures. These checks establish API functionality, not biological accuracy or convergence; only synthetic CPU runs were used.
 

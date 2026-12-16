@@ -101,9 +101,9 @@ tmux new-session -d -s coati-gastrulation \
 
 `balanced.json` and `unbalanced.json` record the architecture and loss settings
 used for the corresponding 20,000-iteration COATI runs.
-These current FiLM recipes are distinct from the older archived checkpoints
-shown in `pretrainedModels.ipynb`; the notebook states that provenance
-explicitly rather than presenting the old weights as FiLM reproductions.
+The [pretrained models notebook](../../notebooks/gastrulation/pretrainedModels.ipynb)
+uses archived checkpoints with different settings. For example, the archived
+balanced network has 400 units per hidden layer, compared with 800 in `balanced.json`.
 
 Other scripts in this folder reproduce UMAP dynamics, map-quality and lineage
 feature analyses.

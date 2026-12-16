@@ -1,4 +1,4 @@
-# W2-only cleanup review
+# Sinkhorn matching: compatibility with earlier configurations
 
 Baseline: `e05b2f8c70e20426bebae3016b2453fbb000f7d1`.
 
@@ -6,7 +6,7 @@ Baseline: `e05b2f8c70e20426bebae3016b2453fbb000f7d1`.
 - Removed `RiemannMetric.py` and the `metric_primal` / `metric_secondary` arguments throughout the training call chain.
 - Retained the original `p=2` Sinkhorn matching, blur, weighting, Euclidean energy expression, learned-map training, mass losses and evaluation diagnostics.
 - Older disabled MMD flags are discarded on configuration loading. Enabled MMD flags raise an explicit error. Removed metric keyword arguments now raise TypeError.
-- Original TraInf files were not modified. The original-engine comparison adapter supplies the old disabled flags only to the original engine.
+- The comparison script passes the deprecated flags only to the baseline implementation.
 
 ## Validation
 

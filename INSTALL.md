@@ -92,8 +92,8 @@ are never silently replaced.
 ## Choosing a device
 
 Use `device="cpu"`, `"mps"`, `"cuda"`, `"cuda:0"`, or another visible CUDA index.
-`device="auto"` preserves the existing CUDA → MPS → CPU priority. `Config()` keeps
-its existing CPU default so old scripts do not switch backends unexpectedly.
+`device="auto"` selects CUDA, then MPS, then CPU in order of availability.
+If you omit `device`, COATI uses the CPU.
 
 ```python
 config = ct.Config(device="auto", iterations=200)

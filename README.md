@@ -74,15 +74,24 @@ python -m examples.gastrulation.train_balanced \
 The Python API and `coati fit --device ...` accept `cpu`, `mps`, `cuda`, `cuda:N`
 and `auto`. For example, `ct.fit(data, config, device="auto")` selects an available
 accelerator; `ct.fit(data, config, device="cpu")` explicitly uses the CPU.
-The existing CPU default is unchanged. Training prints the selected device and
+Training runs on the CPU by default. COATI prints the selected device and
 absolute output path, then the final checkpoint and log paths. Full training logs
 are saved whether or not live progress is enabled with `verbose=True`.
 
-For a guided biological workflow, start the introductory notebook:
+## Run COATI on your own data
+
+Start with the [introductory notebook](notebooks/00_introduction.ipynb).
+Replace the example data with your cell embeddings and observation times.
+For paired data, match RNA and ATAC rows by cell identifier within each stage.
+See [Input formats](https://shankswang953.github.io/COATI_website/inputs.html)
+for AnnData, NumPy, CSV and NPZ examples.
 
 ```bash
 python -m jupyter lab notebooks/00_introduction.ipynb
 ```
+
+For dataset-specific training commands, see the [reproduction examples](examples/README.md).
+To run inference without retraining, use the [paper checkpoints](#paper-reproduction-models).
 
 ## References
 

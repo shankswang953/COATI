@@ -41,6 +41,5 @@ python -m examples.moscot.train_unbalanced_loso \
 ```
 
 The retained times are 0 and 2. The unbalanced equal-mass prior is `[1, 1]`.
-Only the requested `alpha_growth=1` configuration is included; the incomplete
-5 and 10 sweeps are not exposed here. Use `--iterations 2 --device cpu` only
-for a smoke test.
+The unbalanced model uses `alpha_growth=1`. To check the installation without
+running the full experiment, add `--iterations 2 --device cpu`.

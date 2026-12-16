@@ -80,4 +80,10 @@ def test_shared_assets_match_the_reproducible_generator():
     for key in ['X_latent', 'X_secondary']:
         np.testing.assert_array_equal(cells.obsm[key], expected_cells.obsm[key])
     np.testing.assert_array_equal(pairs.X, expected_pairs.X)
-    np.testing.assert_array_equal(pairs.obsm['X_secondary'], expected_pairs.obsm['X_secondary'])
+    actual = pairs.obsm['X_secondary']
+    expected = expected_pairs.obsm['X_secondary']
+    np.testing.assert_array_equal(actual[:, :2], expected[:, :2])
+    np.testing.assert_array_equal(actual[:cells.n_obs, 2], expected[:cells.n_obs, 2])
+    # Only support heights use exp(), whose float32 rounding varies by CPU.
+    np.testing.assert_allclose(actual[cells.n_obs:, 2], expected[cells.n_obs:, 2],
+                               rtol=2 * np.finfo(np.float32).eps, atol=0, equal_nan=False)

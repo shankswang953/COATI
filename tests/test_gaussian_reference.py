@@ -1,6 +1,7 @@
 import hashlib
 import json
 import numpy as np
+import torch
 from synthetic.gaussian_reference import load_example, replay_reference, _asset
 
 
@@ -26,5 +27,13 @@ def test_original_checkpoint_replays_the_archived_trajectory_in_coati():
     example, prediction, error = replay_reference()
     assert prediction['primary'].shape == (51, 1000, 2)
     assert prediction['secondary'].shape == (51, 1000, 3)
-    assert max(error.values()) < 1e-5
+    assert error['primary'] < 1e-5
+    # The Fourier map amplifies small CPU-dependent integration errors near
+    # the bump. Check the end-to-end trajectory and the map separately.
+    assert error['secondary'] < 5e-5
+    saved_primary = torch.load(_asset('reference_primary.pt'), map_location='cpu', weights_only=True)
+    saved_secondary = torch.load(_asset('reference_secondary.pt'), map_location='cpu', weights_only=True)
+    with torch.no_grad():
+        torch.testing.assert_close(example.mapping(saved_primary), saved_secondary,
+                                   rtol=0, atol=1e-5)
     np.testing.assert_array_equal(prediction['primary'][0], example.data.primary[0])

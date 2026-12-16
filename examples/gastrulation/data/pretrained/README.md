@@ -14,7 +14,8 @@ benchmark. Both use `Cy=0.3`, but they are not a one-parameter ablation:
 
 `manifest.json` records the model specifications, training iteration, normalization scale,
 biological mass prior and SHA-256 hashes. The compatibility loader reconstructs the exact
-architecture and returns a COATI `Result` without modifying or refitting the network. The
+architecture and returns a COATI `Result` without refitting the network.
+
 The notebook fits the global RNA UMAP directly from all 35,503 rows using 30 neighbors,
 `min_dist=0.5`, Euclidean distance, spectral initialization and random seed 42. Keeping
 the parameters instead of a serialized reducer avoids a large version-sensitive asset.

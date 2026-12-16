@@ -59,5 +59,3 @@ No extra normalization is applied in either example.
 - The reference uses the original source/configuration and verified log settings.
   Timing prints are disabled, as in the saved training log. Current refitting
   results and all numerical differences are in `gaussian_reference_validation.json`.
-
-The original TraInf files were read and copied, never modified.
