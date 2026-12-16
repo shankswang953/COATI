@@ -22,9 +22,9 @@ jobs:
           else
             python -m pip install torch
           fi
-      - run: python -m pip install -e '.[dev,visualization]'
+      - run: python -m pip install -e '.[dev,visualization]' pytest-github-actions-annotate-failures==0.4.3
       - run: python -m pip check
-      - run: python -m pytest -q
+      - run: python -m pytest -q --exclude-warning-annotations
       - run: python -m build
       - name: Verify the installed wheel outside the checkout
         shell: bash
