@@ -32,9 +32,8 @@ python -m pip install -e '.[notebooks,visualization]'
   special hardware is required for the demo. See [pyproject.toml](pyproject.toml)
   for dependencies and version requirements. We tested COATI 0.1.0 on an Apple
   M3 Max running macOS 14.6 with Python 3.10.15 and PyTorch 2.14.1.
-- **Installation time.** On this Mac, installing directly from GitHub took
-  49 seconds in a fresh Python environment with an empty pip cache. This included
-  downloading PyTorch and the notebook and visualization dependencies.
+- **Installation time.** Installation typically takes about one minute,
+  depending on network speed and hardware.
 - **CPU demo.** Run all cells in the [Balanced Gaussian Bump notebook](notebooks/syntheticdata/balancedGaussianbump.ipynb)
   in Jupyter. The demo takes about 4 minutes on an Apple M3 Max CPU and produces
   trajectory plots and a table comparing balanced transport with and without
